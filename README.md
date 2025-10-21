@@ -14,5 +14,8 @@
 pnpm db:studio
 - https://local.drizzle.studio/
 
-# How to test?
-- to add ...
+# How to do e2e tests?
+- cd into repo
+- pnpx playwright install chromium
+- pnpm test:e2e
+

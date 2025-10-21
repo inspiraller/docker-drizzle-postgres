@@ -1,0 +1,21 @@
+node_modules
+archive
+.env
+.env.example
+.prettierignore
+.prettierrc.json
+compose.yaml
+eslint.config.json
+setup.sh
+teardown.sh
+vitest.config.json
+
+# dist/db
+# Summary:
+# pnpm db:generate will create dist/migrations
+# dist/migrations is essential to be copied in Docker file
+# Just exclude any local builds of dist/db
+dist/db
+
+READMES
+README.md

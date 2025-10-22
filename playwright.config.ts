@@ -3,6 +3,16 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   use: {
+    // Pass custom launch arguments to the browser
+    launchOptions: {
+      args: [
+        // This disables CORS and Mixed Content checks
+        // Headed mode already works (if manually allowing - "local.drizzle.studio wants to Look for and connect to any device on your network")
+        // This arg: --disable-web-security, allows Headless to bypass that dialog to run the test.
+        '--disable-web-security',
+      ],
+    },
+
     // Leave baseUrl because we might want to test other api points.
     // This is a boilerplate which just currently tests drizzle studio
     // The url is determined inside the test itself.

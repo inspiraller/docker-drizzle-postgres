@@ -25,3 +25,6 @@ echo "2. Starting Docker seed of db..."
 docker-compose up --build --force-recreate -d
 
 print_success "db setup complete"
+
+echo "NOW: Run pnpm db:studio"
+echo "THEN open in browser: https://local.drizzle.studio/"

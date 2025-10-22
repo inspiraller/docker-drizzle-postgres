@@ -13,7 +13,7 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/app/dist/db/migrate' imported
 - type: module
 - script: 
 ```json
-"build:docker": "npm run build && tsc-alias"
+"build": "tsc --project tsconfig.node.json && tsc-alias --project tsconfig.node.json && node ./fix-imports.js"
 ```
 > Will build files that are import { seedDb } from "./seed"; to import { seedDb } from "./seed.js";
 
@@ -27,6 +27,7 @@ Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/app/dist/db/migrate' imported
     "module": "ESNext",
     "noEmit": false,
     "allowImportingTsExtensions": false,
+    "target": "ESNext",
     "outDir": "dist"
   },
   "include": ["src/types", "src/*", "src/**/*", "db/*", "db/**/*", "vite.config.ts"]

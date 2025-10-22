@@ -1,13 +1,14 @@
 {
   "name": "docker-drizzle-postgres",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Building postgres db with drizzle, inside docker, and using drizzle studio to view the data locally",
   "main": "dist/db/main.js",
   "scripts": {
     "db:generate": "rm -rf dist && drizzle-kit generate",
     "build": "tsc --project tsconfig.node.json && tsc-alias --project tsconfig.node.json && node ./fix-imports.js",
-    "db:studio": "cross-env POSTGRES_HOST=localhost drizzle-kit studio",
-    "test:e2e": "playwright test --workers=1"
+    "db:studio": "cross-env POSTGRES_HOST=localhost drizzle-kit studio --host 0.0.0.0 --port 4983",
+    "test:e2e": "playwright test --workers=1",
+    "test:db": "cross-env POSTGRES_HOST=localhost vitest"
   },
   "type": "module",
   "keywords": [],
@@ -48,5 +49,10 @@
     "typescript": "^5.9.3",
     "vite-plugin-eslint": "^1.8.1",
     "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "overrides": {
+      "esbuild": "^0.25.0"
+    }
   }
 }

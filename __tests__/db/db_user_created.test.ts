@@ -1,15 +1,14 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { db } from '../_util/dbPool'; // your utility file that exports the Pool
 import dotenv from 'dotenv';
 import dotenvExpand from 'dotenv-expand';
-import { db } from '@tests/_util/setup_db'; // Import your db instance
-import { users } from '@db/schema'; // Import your schema
-import { eq } from 'drizzle-orm';
 
-// Load environment variables
 const myEnv = dotenv.config({ path: '.env' });
 dotenvExpand.expand(myEnv);
 
 const { ADMIN_EMAIL } = process.env;
+
+const table = 'users';
 
 describe('Database Tables user admin created', () => {
   beforeAll(() => {
@@ -17,17 +16,20 @@ describe('Database Tables user admin created', () => {
       throw new Error('Missing ADMIN_EMAIL');
     }
   });
-
+  afterAll(async () => {;
+    await db.end(); // Use the end() method on the imported Pool
+    console.log('✅ Database pool closed.');
+  });
   it('should have admin user in users table', async () => {
-    const adminUsers = await db
-      .select()
-      .from(users)
-      .where(eq(users.username, 'admin'));
 
-    expect(adminUsers.length).toBeGreaterThan(0);
+    const result = await db.query(
+      `SELECT id, username, email, confirmed, blocked FROM ${table} WHERE username = $1 LIMIT 1`,
+      ['admin'],
+    );
 
-    const adminUser = adminUsers[0];
-    console.log('✅ Admin user found');
+    expect(result.rows.length).toBeGreaterThan(0);
+
+    const adminUser = result.rows[0];
 
     // Verify admin email
     expect(adminUser.email).toBe(ADMIN_EMAIL);

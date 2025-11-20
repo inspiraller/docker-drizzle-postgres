@@ -13,11 +13,11 @@ const {
   POSTGRES_PORT,
   POSTGRES_USER,
   POSTGRES_PASSWORD,
-  POSTGRES_DATABASE,
+  POSTGRES_DB,
   DRIZZLE_OUT
 } = process.env;
 
-if (!POSTGRES_HOST || !POSTGRES_PORT || !POSTGRES_USER || !POSTGRES_PASSWORD || !POSTGRES_DATABASE) {
+if (!POSTGRES_HOST || !POSTGRES_PORT || !POSTGRES_USER || !POSTGRES_PASSWORD || !POSTGRES_DB) {
   throw new Error('❌ Missing Postgres environment variables');
 }
 
@@ -31,7 +31,7 @@ export async function migrateDb() {
     port: Number(POSTGRES_PORT),
     user: POSTGRES_USER,
     password: POSTGRES_PASSWORD,
-    database: POSTGRES_DATABASE,
+    database: POSTGRES_DB,
   });
 
   const db = drizzle(pool);

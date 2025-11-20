@@ -12,10 +12,9 @@ print_error() {
 echo "================================================================================="
 echo "DB teardown"
 
-echo "1. Stopping previous Docker DB and removing associated volume"
-docker-compose down -v
+echo "Stopping previous Docker DB and removing associated volume"
+docker-compose down --timeout 0 --volumes
 
-echo "2. Remove dist"
-rm -rf dist
+# docker network disconnect --force docker-knex-postgres_default [CONTAINER_NAME_OR_ID]
 
 print_success "Teardown complete"

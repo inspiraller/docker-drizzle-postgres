@@ -3,8 +3,8 @@
 ```json
 {
 	"scripts":{ 
-    "db:generate": "drizzle-kit generate",
-		"build:docker": "pnpm db:generate && pnpm build && tsc-alias --project tsconfig.node.json"
+    "db:generate": "rm -rf dist && drizzle-kit generate",
+    "build": "tsc --project tsconfig.node.json && tsc-alias --project tsconfig.node.json && node ./fix-imports.js",
    }
 }
 ```
@@ -23,7 +23,7 @@ drizzle-kit generate uses
 # So needs: 
 - POSTGRES_USER,
   POSTGRES_PASSWORD,
-  POSTGRES_DATABASE,
+  POSTGRES_DB,
   POSTGRES_PORT,
   POSTGRES_HOST,
   POSTGRES_CONTAINER,

@@ -10,7 +10,7 @@ dotenvExpand.expand(myEnv);
 const {
   POSTGRES_USER,
   POSTGRES_PASSWORD,
-  POSTGRES_DATABASE,
+  POSTGRES_DB,
   POSTGRES_PORT,
   POSTGRES_HOST,
   POSTGRES_CONTAINER,
@@ -20,7 +20,7 @@ const {
 if (
   !POSTGRES_USER ||
   !POSTGRES_PASSWORD ||
-  !POSTGRES_DATABASE ||
+  !POSTGRES_DB ||
   !POSTGRES_PORT ||
   !POSTGRES_HOST ||
   !POSTGRES_CONTAINER ||
@@ -38,7 +38,7 @@ export default defineConfig({
     port: Number(POSTGRES_PORT),
     user: POSTGRES_USER,
     password: POSTGRES_PASSWORD,
-    database: POSTGRES_DATABASE,
+    database: POSTGRES_DB,
     ssl: POSTGRES_HOST !== 'localhost'
   },
 });
